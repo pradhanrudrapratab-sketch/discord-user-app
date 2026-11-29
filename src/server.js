@@ -217,7 +217,7 @@ app.post("/interactions",
         type: 4,
         data: {
           content: message,
-          allowed_mentions: { parse: [] }
+          allowed_mentions: { parse: [users] }
         }
       });
     }
