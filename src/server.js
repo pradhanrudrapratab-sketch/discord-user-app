@@ -13,9 +13,10 @@ if (!PUBLIC_KEY || !OWNER_ID) {
   process.exit(1);
 }
 
-const MAX_MESSAGES = 6;
-const MIN_INTERVAL = 5;
-const MAX_INTERVAL = 120;
+const MIN_MESSAGES = 1;
+const MAX_MESSAGES = 600;
+const MIN_INTERVAL = 1;
+const MAX_INTERVAL = 12000;
 
 function userId(i) {
   return i.member?.user?.id || i.user?.id;
@@ -152,7 +153,7 @@ app.post("/interactions",
               components: [{
                 type: 4,
                 custom_id: "quantity",
-                label: "Total messages (1-6)",
+                label: `Total messages (1-600)`,
                 style: 1,
                 min_length: 1,
                 max_length: 1,
@@ -165,12 +166,12 @@ app.post("/interactions",
               components: [{
                 type: 4,
                 custom_id: "interval",
-                label: "Delay in seconds (5-120)",
+                label: `Delay in seconds (1-12000)`,
                 style: 1,
                 min_length: 1,
-                max_length: 3,
+                max_length: 5,
                 required: true,
-                value: "5"
+                value: String(MIN_INTERVAL)
               }]
             }
           ]
@@ -194,7 +195,7 @@ app.post("/interactions",
       }
 
       if (!Number.isInteger(quantity) ||
-          quantity < 1 || quantity > MAX_MESSAGES) {
+          quantity < MIN_MESSAGES || quantity > MAX_MESSAGES) {
         return res.json(privateReply("Quantity must be between 1 and 6."));
       }
 
