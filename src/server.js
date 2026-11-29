@@ -43,7 +43,7 @@ function scheduleFollowups(i, message, quantity, interval) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               content: message,
-              allowed_mentions: { parse: [users] }
+              allowed_mentions: { parse: ["users"] }
             })
           }
         );
@@ -217,7 +217,7 @@ app.post("/interactions",
         type: 4,
         data: {
           content: message,
-          allowed_mentions: { parse: [users] }
+          allowed_mentions: { parse: ["users"] }
         }
       });
     }
