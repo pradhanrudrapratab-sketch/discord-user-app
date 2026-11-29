@@ -43,7 +43,7 @@ function scheduleFollowups(i, message, quantity, interval) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               content: message,
-              allowed_mentions: { parse: [] }
+              allowed_mentions: { parse: [users] }
             })
           }
         );
