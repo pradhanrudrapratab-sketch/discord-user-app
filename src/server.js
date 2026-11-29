@@ -13,13 +13,29 @@ if (!PUBLIC_KEY) {
 }
 
 // Discord requires the exact raw request body for signature verification.
-app.post("/interactions", express.raw({ type: "application/json" }), (req, res) => {
+app.post("/interactions", express.raw({ type: "application/json" }), async (req, res) => {
   const signature = req.get("X-Signature-Ed25519");
   const timestamp = req.get("X-Signature-Timestamp");
+
+  if (!Buffer.isBuffer(req.body)) {
+    return res.status(400).send("Expected application/json request body");
+  }
+
   const rawBody = req.body.toString("utf8");
 
-  if (!signature || !timestamp ||
-      !verifyKey(rawBody, signature, timestamp, PUBLIC_KEY)) {
+  let isValid = false;
+  try {
+    isValid = Boolean(
+      signature &&
+      timestamp &&
+      await verifyKey(rawBody, signature, timestamp, PUBLIC_KEY)
+    );
+  } catch (error) {
+    console.error("Signature verification error:", error.message);
+    return res.status(401).send("Invalid request signature");
+  }
+
+  if (!isValid) {
     return res.status(401).send("Invalid request signature");
   }
 
