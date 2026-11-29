@@ -153,10 +153,10 @@ app.post("/interactions",
               components: [{
                 type: 4,
                 custom_id: "quantity",
-                label: `Total messages (1-600)`,
+                label: `Total messages (${MIN_MESSAGES}-${MAX_MESSAGES})`,
                 style: 1,
                 min_length: 1,
-                max_length: 1,
+                max_length: 3,
                 required: true,
                 value: "1"
               }]
